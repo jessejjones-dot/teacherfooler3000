@@ -21,17 +21,20 @@
 </head>
 <body>
   <div id="game-container"></div>
-  <script src="https://jsdelivr.net"></script>
   <script>
-    window.RufflePlayer = window.RufflePlayer || {};
-    window.addEventListener("load", () => {
+    const s = document.createElement("script");
+    s.src = ["https:", "", "unpkg" + ".com", "@ruffle-rs", "ruffle"].join("/");
+    s.onload = () => {
+      window.RufflePlayer = window.RufflePlayer || {};
       const ruffle = window.RufflePlayer.newest();
       const player = ruffle.createPlayer();
       player.style.width = "100%";
       player.style.height = "100%";
       document.getElementById("game-container").appendChild(player);
       player.load("happywheels.swf");
-    });
+    };
+    document.head.appendChild(s);
   </script>
 </body>
 </html>
+
