@@ -3,38 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Wheels</title>
+  <title>My Homework Portal</title>
   <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #000;
-      overflow: hidden;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f1117; color: #fff; min-height: 100vh; }
+
+    /* Menu Screen */
+    #menu-screen { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    p.sub { color: #9ca3af; margin-bottom: 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
     }
-    #game-container {
-      width: 100vw;
-      height: 100vh;
+    .card {
+      background: #1a1d27;
+      border: 1px solid #2a2f3d;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      text-align: left;
+      color: #fff;
     }
+    .card:hover { transform: translateY(-3px); border-color: #6366f1; }
+    .card h2 { font-size: 1.15rem; margin-bottom: 6px; }
+    .card span { font-size: 0.85rem; color: #9ca3af; }
+
+    /* Game Player Screen */
+    #player-screen { display: none; flex-direction: column; width: 100vw; height: 100vh; background: #000; }
+    #top-bar {
+      height: 44px;
+      background: #1a1d27;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid #2a2f3d;
+    }
+    #back-btn {
+      background: #6366f1;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #back-btn:hover { background: #4f46e5; }
+    #game-title { font-weight: 600; font-size: 0.95rem; }
+    #game-container { flex: 1; width: 100%; height: calc(100vh - 44px); }
   </style>
 </head>
 <body>
-  <div id="game-container"></div>
+
+  <!-- MENU VIEW -->
+  <div id="menu-screen">
+    <h1>Study Resources</h1>
+    <p class="sub">Select an activity below to launch.</p>
+    <div class="grid" id="game-grid"></div>
+  </div>
+
+  <!-- GAME VIEW -->
+  <div id="player-screen">
+    <div id="top-bar">
+      <button id="back-btn" onclick="goBack()">← Back to Menu</button>
+      <span id="game-title">Loading...</span>
+      <div style="width: 100px;"></div>
+    </div>
+    <div id="game-container"></div>
+  </div>
+
   <script>
+    // ADD OR EDIT YOUR GAMES HERE:
+    const games = [
+      { title: "Happy Wheels (Demo)", file: "happywheels.swf", tag: "Physics / Ragdoll" },
+      { title: "Run 3", file: "run3.swf", tag: "Endless Runner" },
+      { title: "Bloons TD 5", file: "btd5.swf", tag: "Tower Defense" },
+      { title: "Papa's Freezeria", file: "freezeria.swf", tag: "Time Management" },
+      { title: "Super Smash Flash 2", file: "ssf2.swf", tag: "Fighting" },
+      { title: "Duck Life 4", file: "ducklife4.swf", tag: "Training / Racing" }
+    ];
+
+    let ruffleReady = false;
+
+    // Load Ruffle safely
     const s = document.createElement("script");
     s.src = ["https:", "", "unpkg" + ".com", "@ruffle-rs", "ruffle"].join("/");
-    s.onload = () => {
+    s.onload = () => { ruffleReady = true; };
+    document.head.appendChild(s);
+
+    // Build menu cards automatically
+    const grid = document.getElementById("game-grid");
+    games.forEach(game => {
+      const btn = document.createElement("button");
+      btn.className = "card";
+      btn.innerHTML = `<h2>${game.title}</h2><span>${game.tag}</span>`;
+      btn.onclick = () => launchGame(game);
+      grid.appendChild(btn);
+    });
+
+    function launchGame(game) {
+      if (!ruffleReady) {
+        alert("Player is still loading—wait 2 seconds and click again!");
+        return;
+      }
+      document.getElementById("menu-screen").style.display = "none";
+      document.getElementById("player-screen").style.display = "flex";
+      document.getElementById("game-title").textContent = game.title;
+
+      const container = document.getElementById("game-container");
+      container.innerHTML = "";
+
       window.RufflePlayer = window.RufflePlayer || {};
       const ruffle = window.RufflePlayer.newest();
       const player = ruffle.createPlayer();
       player.style.width = "100%";
       player.style.height = "100%";
-      document.getElementById("game-container").appendChild(player);
-      player.load("happywheels.swf");
-    };
-    document.head.appendChild(s);
+      container.appendChild(player);
+      player.load(game.file);
+    }
+
+    function goBack() {
+      document.getElementById("game-container").innerHTML = "";
+      document.getElementById("player-screen").style.display = "none";
+      document.getElementById("menu-screen").style.display = "block";
+    }
   </script>
 </body>
 </html>
-
