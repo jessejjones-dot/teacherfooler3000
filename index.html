@@ -3,133 +3,299 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Homework Portal</title>
+  <title>Study Resources</title>
+  <link id="favicon" rel="icon" href="" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #0f1117; color: #fff; min-height: 100vh; }
+    :root {
+      --bg: #0b0d13;
+      --bg-grad: radial-gradient(circle at top, #181c2e 0%, #0b0d13 65%);
+      --card: #151924;
+      --card-hover: #1c2232;
+      --border: #262c3d;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --text: #f9fafb;
+      --subtext: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); background-image: var(--bg-grad); color: var(--text); min-height: 100vh; }
 
     /* Menu Screen */
-    #menu-screen { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-    h1 { font-size: 2rem; margin-bottom: 8px; }
-    p.sub { color: #9ca3af; margin-bottom: 28px; }
+    #menu-screen { max-width: 980px; margin: 0 auto; padding: 44px 24px; }
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .brand h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand p { color: var(--subtext); font-size: 0.95rem; margin-top: 4px; }
+
+    .controls { display: flex; gap: 10px; align-items: center; }
+    .search-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      width: 220px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--card-hover); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
     }
     .card {
-      background: #1a1d27;
-      border: 1px solid #2a2f3d;
-      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 20px;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       text-align: left;
-      color: #fff;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
-    .card:hover { transform: translateY(-3px); border-color: #6366f1; }
-    .card h2 { font-size: 1.15rem; margin-bottom: 6px; }
-    .card span { font-size: 0.85rem; color: #9ca3af; }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .card h2 { font-size: 1.1rem; font-weight: 700; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--subtext);
+    }
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .play-label { color: var(--accent); font-weight: 700; }
+
+    /* Settings Modal */
+    #settings-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .setting-group { margin-bottom: 18px; }
+    .setting-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--subtext);
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .hint { font-size: 0.78rem; color: var(--subtext); margin-top: 6px; }
 
     /* Game Player Screen */
     #player-screen { display: none; flex-direction: column; width: 100vw; height: 100vh; background: #000; }
     #top-bar {
-      height: 44px;
-      background: #1a1d27;
+      height: 48px;
+      background: var(--card);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 16px;
-      border-bottom: 1px solid #2a2f3d;
+      border-bottom: 1px solid var(--border);
     }
-    #back-btn {
-      background: #6366f1;
-      color: #fff;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    #back-btn:hover { background: #4f46e5; }
-    #game-title { font-weight: 600; font-size: 0.95rem; }
-    #game-container { flex: 1; width: 100%; height: calc(100vh - 44px); }
+    #game-title { font-weight: 700; font-size: 0.98rem; }
+    #game-container { flex: 1; width: 100%; height: calc(100vh - 48px); }
   </style>
 </head>
 <body>
 
   <!-- MENU VIEW -->
   <div id="menu-screen">
-    <h1>Study Resources</h1>
-    <p class="sub">Select an activity below to launch.</p>
+    <div class="top-header">
+      <div class="brand">
+        <h1>Study Resources</h1>
+        <p>Select a module below to begin.</p>
+      </div>
+      <div class="controls">
+        <input type="text" class="search-box" id="search-input" placeholder="Search games..." oninput="renderGames()" />
+        <button class="btn" onclick="openSettings()">⚙️ Settings</button>
+      </div>
+    </div>
     <div class="grid" id="game-grid"></div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" onclick="if(event.target===this) closeSettings()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Portal Settings</h2>
+        <button class="btn" style="padding: 6px 12px;" onclick="closeSettings()">✕</button>
+      </div>
+
+      <div class="setting-group">
+        <label for="cloak-select">Tab Cloak (Disguise Tab)</label>
+        <select id="cloak-select" onchange="saveSettings()">
+          <option value="default">Default (Study Resources)</option>
+          <option value="docs">Google Docs</option>
+          <option value="drive">My Drive - Google Drive</option>
+          <option value="classroom">Home - Classroom</option>
+          <option value="canvas">Dashboard - Canvas</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="theme-select">Color Theme</label>
+        <select id="theme-select" onchange="saveSettings()">
+          <option value="dark">Indigo Night (Default)</option>
+          <option value="blue">Ocean Blue</option>
+          <option value="green">Emerald Matrix</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="panic-key">Panic Key (Quick Escape)</label>
+        <input type="text" id="panic-key" maxlength="1" placeholder="e.g. \" oninput="saveSettings()" />
+        <p class="hint">Press this key anytime to jump straight to Google Docs.</p>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%;" onclick="closeSettings()">Save & Close</button>
+    </div>
   </div>
 
   <!-- GAME VIEW -->
   <div id="player-screen">
     <div id="top-bar">
-      <button id="back-btn" onclick="goBack()">← Back to Menu</button>
+      <button class="btn btn-primary" style="padding: 6px 14px;" onclick="goBack()">← Menu</button>
       <span id="game-title">Loading...</span>
-      <div style="width: 100px;"></div>
+      <button class="btn" style="padding: 6px 14px;" onclick="toggleFullscreen()">⛶ Fullscreen</button>
     </div>
     <div id="game-container"></div>
   </div>
 
   <script>
-    // ADD OR EDIT YOUR GAMES HERE:
+    // RUFFLE-COMPATIBLE .SWF GAMES ONLY
+    // Upload the matching .swf file to your GitHub repo for each entry below:
     const games = [
-      { title: "Happy Wheels (Demo)", file: "happywheels.swf", tag: "Physics / Ragdoll" },
-     { title: "Run 3", file: "run3/index.html", type: "html", tag: "Endless Runner" },
-      { title: "Bloons TD 5", file: "btd5.swf", tag: "Tower Defense" },
-      { title: "Papa's Freezeria", file: "freezeria.swf", tag: "Time Management" },
-      { title: "Super Smash Flash 2", file: "ssf2.swf", tag: "Fighting" },
-      { title: "Duck Life 4", file: "ducklife4.swf", tag: "Training / Racing" }
+      { title: "Happy Wheels (Demo)", file: "happywheels.swf", tag: "Physics", icon: "🚲" },
+      { title: "Run 2", file: "run2.swf", tag: "Runner", icon: "🏃" },
+      { title: "Bloons TD 5", file: "btd5.swf", tag: "Strategy", icon: "🎈" },
+      { title: "Papa's Freezeria", file: "freezeria.swf", tag: "Sim", icon: "🍨" },
+      { title: "Duck Life 4", file: "ducklife4.swf", tag: "Racing", icon: "🦆" },
+      { title: "Fancy Pants", file: "fancypants.swf", tag: "Platformer", icon: "✏️" }
     ];
 
+    // LOAD RUFFLE
     let ruffleReady = false;
-
-    // Load Ruffle safely
     const s = document.createElement("script");
     s.src = ["https:", "", "unpkg" + ".com", "@ruffle-rs", "ruffle"].join("/");
     s.onload = () => { ruffleReady = true; };
     document.head.appendChild(s);
 
-    // Build menu cards automatically
-    const grid = document.getElementById("game-grid");
-    games.forEach(game => {
-      const btn = document.createElement("button");
-      btn.className = "card";
-      btn.innerHTML = `<h2>${game.title}</h2><span>${game.tag}</span>`;
-      btn.onclick = () => launchGame(game);
-      grid.appendChild(btn);
-    });
+    // RENDER GAME CARDS
+    function renderGames() {
+      const query = document.getElementById("search-input").value.toLowerCase();
+      const grid = document.getElementById("game-grid");
+      grid.innerHTML = "";
+
+      games
+        .filter(g => g.title.toLowerCase().includes(query) || g.tag.toLowerCase().includes(query))
+        .forEach(game => {
+          const btn = document.createElement("button");
+          btn.className = "card";
+          btn.innerHTML = `
+            <div class="card-top">
+              <div class="icon-badge">${game.icon}</div>
+              <h2>${game.title}</h2>
+            </div>
+            <div class="card-footer">
+              <span class="tag">${game.tag}</span>
+              <span class="play-label">Play →</span>
+            </div>
+          `;
+          btn.onclick = () => launchGame(game);
+          grid.appendChild(btn);
+        });
+    }
 
     function launchGame(game) {
       if (!ruffleReady) {
-        alert("Player is still loading—wait 2 seconds and click again!");
+        alert("Flash player is still loading—wait 2 seconds and click again!");
         return;
       }
-      document.getElementById("menu-screen").style.display = "none";
-      document.getElementById("player-screen").style.display = "flex";
-      document.getElementById("game-title").textContent = game.title;
-
-      const container = document.getElementById("game-container");
-      container.innerHTML = "";
-
-      window.RufflePlayer = window.RufflePlayer || {};
-      const ruffle = window.RufflePlayer.newest();
-      const player = ruffle.createPlayer();
-      player.style.width = "100%";
-      player.style.height = "100%";
-      container.appendChild(player);
-      player.load(game.file);
-    }
-
-    function goBack() {
-      document.getElementById("game-container").innerHTML = "";
-      document.getElementById("player-screen").style.display = "none";
-      document.getElementById("menu-screen").style.display = "block";
-    }
-  </script>
-</body>
-</html>
