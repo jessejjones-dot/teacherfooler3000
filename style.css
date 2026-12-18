@@ -91,3 +91,12 @@ select, input[type="text"] { width: 100%; padding: 10px 12px; background: var(--
   15%  { opacity: 1; }
   100% { opacity: 0; transform: translate(400px, 280px) rotate(35deg); }
 }
+#menu-screen { width: 100%; max-width: none; }
+
+.grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: 16px;
+  width: 100%;
+  max-width: none;
+}
