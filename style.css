@@ -42,3 +42,23 @@ select, input[type="text"] { width: 100%; padding: 10px 12px; background: var(--
 #top-bar { height: 48px; background: var(--card); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--border); }
 #game-title { font-weight: 700; font-size: 0.98rem; }
 #game-container { flex: 1; width: 100%; height: calc(100vh - 48px); }
+#lock-screen {
+  position: fixed;
+  inset: 0;
+  background: #12122a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.lock-box { text-align: center; color: #fff; }
+.lock-box input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin: 10px 0;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+#lock-error { color: #ff6b6b; min-height: 1.2em; }
