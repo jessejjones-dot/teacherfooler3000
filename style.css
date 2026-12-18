@@ -102,3 +102,50 @@ select, input[type="text"] { width: 100%; padding: 10px 12px; background: var(--
   width: 100%;
   max-width: none;
 }
+#rockets {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* the container ignores clicks... */
+  z-index: 2;
+}
+
+.rocket {
+  position: absolute;
+  left: 0;
+  font-size: 36px;
+  pointer-events: auto; /* ...but each rocket can be hovered */
+  cursor: crosshair;
+  animation: fly linear forwards;
+}
+.rocket span { display: inline-block; transform: rotate(45deg); }
+
+@keyframes fly {
+  from { transform: translateX(-80px); }
+  to   { transform: translateX(calc(100vw + 80px)); }
+}
+
+.boom {
+  position: absolute;
+  font-size: 60px;
+  pointer-events: none;
+  animation: boom 0.5s ease-out forwards;
+}
+@keyframes boom {
+  from { transform: scale(0.4); opacity: 1; }
+  to   { transform: scale(2); opacity: 0; }
+}
+
+.spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: orange;
+  pointer-events: none;
+  animation: spark 0.7s ease-out forwards;
+}
+@keyframes spark {
+  from { transform: translate(0, 0); opacity: 1; }
+  to   { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
