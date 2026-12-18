@@ -7,6 +7,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="lock-screen">
+  <div class="lock-box">
+    <h2>Enter Access Code</h2>
+    <input type="password" id="code-input" placeholder="Code"
+           onkeydown="if(event.key==='Enter') checkCode()" />
+    <button class="btn btn-primary" onclick="checkCode()">Unlock</button>
+    <p id="lock-error"></p>
+  </div>
+</div>
   <div id="menu-screen">
     <div class="top-header">
       <div class="brand">
@@ -64,6 +73,17 @@
   </div>
 
   <script>
+    const SECRET_CODE = "0000"; // change this to your code
+
+function checkCode() {
+  const input = document.getElementById("code-input").value;
+  if (input === SECRET_CODE) {
+    localStorage.setItem("unlocked", "yes");
+    document.getElementById("lock-screen").style.display = "none";
+  } else {
+    document.getElementById("lock-error").textContent = "Wrong code, try again.";
+  }
+}
     const games = [
       { title: "Happy Wheels (Demo)", file: "happywheels.swf", tag: "Physics", icon: "🚲" },
 
