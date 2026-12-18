@@ -113,6 +113,21 @@ function checkCode() {
       { title: "kill this man", file: "164481_mutilate-a-doll-2_v4.swf", tag: "Runner", icon: "🏃" },
        { title: "ragdoll soccer ", file: "3d034ea5404b3b7e.swf", tag: "interactive ragdoll", icon: "🏃" },
     ];
+    function spawnStar() {
+  const container = document.getElementById("stars");
+  if (!container) return;
+
+  const star = document.createElement("div");
+  star.className = "shooting-star";
+  star.style.left = Math.random() * window.innerWidth * 0.8 + "px";
+  star.style.top = Math.random() * window.innerHeight * 0.5 + "px";
+  star.style.animationDuration = 0.8 + Math.random() * 1 + "s";
+
+  container.appendChild(star);
+  star.addEventListener("animationend", () => star.remove());
+}
+
+setInterval(spawnStar, 800);
 
     let ruffleReady = false;
     const s = document.createElement("script");
