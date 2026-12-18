@@ -22,7 +22,9 @@ body { background: var(--bg); background-image: var(--bg-grad); color: var(--tex
 .btn:hover { border-color: var(--accent); background: var(--card-hover); }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-primary:hover { background: var(--accent-hover); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; } max-width: 1200px;
+  margin: 0 auto;
+}
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; cursor: pointer; text-align: left; color: var(--text); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.15s, border-color 0.15s; }
 .card:hover { transform: translateY(-4px); border-color: var(--accent); background: var(--card-hover); }
 .card-top { display: flex; align-items: center; gap: 12px; }
