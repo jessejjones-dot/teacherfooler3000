@@ -62,3 +62,32 @@ select, input[type="text"] { width: 100%; padding: 10px 12px; background: var(--
   box-sizing: border-box;
 }
 #lock-error { color: #ff6b6b; min-height: 1.2em; }
+#menu-screen { position: relative; }
+
+#stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* clicks pass through to your buttons */
+  z-index: 0;
+}
+
+/* keep your menu content above the stars */
+.top-header, .grid { position: relative; z-index: 1; }
+
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), #fff);
+  border-radius: 999px;
+  opacity: 0;
+  transform: rotate(35deg);
+  animation: shoot 1.2s ease-out forwards;
+}
+
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(35deg); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(400px, 280px) rotate(35deg); }
+}
